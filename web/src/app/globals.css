@@ -1,0 +1,302 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  :root {
+    --bg-main: #09090b;
+    --bg-secondary: #0f0f12;
+    --bg-elevated: #141417;
+    --bg-glass: #111113;
+    --bg-glass-elevated: #16161a;
+    --border-glass: rgba(255, 255, 255, 0.08);
+    --border-glass-hover: rgba(255, 255, 255, 0.18);
+    --accent: #fafafa;
+    --accent-secondary: #a1a1aa;
+    --accent-hover: #e4e4e7;
+    --accent-glow: rgba(255, 255, 255, 0.08);
+    --accent-gradient: #fafafa;
+  }
+
+  html,
+  body {
+    overflow-x: hidden;
+    max-width: 100vw;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: #f4f4f5;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Thinner, cleaner minimalist icon strokes globally */
+  svg.lucide {
+    stroke-width: 1.75;
+  }
+
+  textarea {
+    width: 100%;
+    background: #0c0c0e;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.625rem;
+    padding: 0.72rem 0.9rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: #f4f4f5;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+    resize: vertical;
+  }
+
+  textarea:focus {
+    outline: none;
+    background: #09090b;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+
+  textarea::placeholder {
+    color: #52525b;
+  }
+
+  ::selection {
+    background-color: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+  }
+}
+
+/* Minimalist Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* Flat Minimalist Surface Cards */
+.glass-card {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-glass);
+  border-radius: 0.875rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.glass-card-hover:hover {
+  border-color: var(--border-glass-hover);
+  background: var(--bg-glass-elevated);
+}
+
+/* Form Controls & Inputs */
+.modern-input,
+.modern-textarea {
+  display: block;
+  width: 100%;
+  background: #0c0c0e;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.625rem;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #f4f4f5;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.modern-input[type="number"] {
+  padding: 0.65rem 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.modern-input:hover,
+.modern-textarea:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.modern-input:focus,
+.modern-textarea:focus {
+  outline: none;
+  background: #09090b;
+  border-color: rgba(255, 255, 255, 0.38);
+}
+
+.modern-input::placeholder,
+.modern-textarea::placeholder {
+  color: #52525b;
+}
+
+.modern-textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+/* Single-Chevron Native-Free Minimalist Select */
+select.modern-select,
+.modern-select {
+  display: block;
+  width: 100%;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  background-color: #0c0c0e;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+  background-size: 14px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.625rem;
+  padding: 0.65rem 2.2rem 0.65rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #f4f4f5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+select.modern-select::-ms-expand {
+  display: none;
+}
+
+select::picker-icon,
+select.modern-select::picker-icon {
+  display: none !important;
+  content: none !important;
+}
+
+select.modern-select:hover,
+.modern-select:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+select.modern-select:focus,
+.modern-select:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.38);
+}
+
+/* Segmented Control */
+.tab-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  background: #0c0c0e;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.625rem;
+}
+
+.tab-button {
+  flex: 1;
+  min-width: fit-content;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 0.45rem;
+  transition: color 0.15s ease, background-color 0.15s ease;
+  color: #a1a1aa;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.tab-button:hover {
+  color: #fafafa;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.tab-button-active {
+  background: #27272a;
+  color: #fafafa;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Minimalist Monochrome Primary & Secondary Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.72rem 1.25rem;
+  background: #fafafa;
+  color: #09090b;
+  font-weight: 600;
+  font-size: 0.84rem;
+  letter-spacing: -0.01em;
+  border-radius: 0.625rem;
+  border: 1px solid #fafafa;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: #e4e4e7;
+  border-color: #e4e4e7;
+}
+
+.btn-primary:active {
+  opacity: 0.9;
+}
+
+.btn-secondary,
+.modern-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.68rem 1.15rem;
+  background: #18181b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e4e4e7;
+  font-weight: 500;
+  font-size: 0.84rem;
+  border-radius: 0.625rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  cursor: pointer;
+}
+
+.btn-secondary:hover,
+.modern-button:hover {
+  background: #27272a;
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.studio-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgba(255, 255, 255, 0.06);
+  color: #d4d4d8;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
